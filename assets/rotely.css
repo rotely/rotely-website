@@ -316,7 +316,7 @@ body{text-rendering:optimizeLegibility}
 .v2 .num small.abt{font-size:.42em;font-weight:600;letter-spacing:0;margin-right:.18em;vertical-align:.55em;opacity:.8}
 /* V7: card headings break evenly */
 .v2 .tile h3,.v2 .tcard h2,.v2 .step-body h3{text-wrap:balance}
-.v2 .tile p,.v2 .step-body p{text-wrap:pretty}
+.v2 .tile p,.v2 .step-body p{text-wrap:wrap}
 /* V12: signup inputs read as inputs */
 .v2 #form-card input,.v2 #form-card select,.v2 #form-card textarea{background:#fff;border:1px solid #CFCAC0;color:#232220}
 .v2 #form-card input:focus,.v2 #form-card select:focus,.v2 #form-card textarea:focus{border-color:var(--v-green);box-shadow:0 0 0 3px rgba(34,195,142,.22);outline:none}
