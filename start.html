@@ -769,6 +769,7 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
 .v2 .pricing-panel .pricing-regular { margin: 8px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.5; }
 .v2 .pricing-regular s { text-decoration-thickness: 1px; }
 .v2 .pricing-checks { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 8px; }
+.v2 .pricing-panel .pricing-checks { margin-top: 0; padding-top: 18px; }
 .v2 .pricing-checks li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 8px; font-size: .9375rem; line-height: 1.4; }
 .v2 .pricing-checks li::before { content: "✓"; color: var(--good-text); font-weight: 700; }
 .v2 .pricing-panel .pricing-comparison { margin: 0 0 18px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
@@ -881,7 +882,7 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
               <p class="pricing-fineprint">Your selected plan starts billing automatically on day 30 unless you cancel before billing starts. Your first charge covers one month or one year, depending on the plan you choose. Your first inventory count does not start billing.</p>
               <p class="pricing-fineprint">To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
           </div>
-          <button class="btn btn-go" type="submit" id="setup-go" aria-describedby="signup-plans signup-offer">Start free for 30 days</button>
+          <button class="btn btn-go" type="submit" id="setup-go" aria-describedby="signup-plans signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
           <label class="consent" for="f-sms">
             <input id="f-sms" name="sms_consent" type="checkbox" value="yes">
@@ -912,7 +913,7 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
       <p class="st-proof">Rotely can save one bar over $16,800 a year by our estimate: about $9,500 in money and 490 hours of work. The money alone is over 5 times the regular price.</p>
       <div class="st-close">
         <p class="start-disclosure"><strong>First 30 days free</strong><br>Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
-      <a class="btn btn-go st-again" href="#setup">Start free for 30 days</a> 
+      <a class="btn btn-go st-again" href="#setup">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></a> 
       </div>
     </div>
   </section>
