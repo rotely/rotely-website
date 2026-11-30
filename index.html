@@ -140,7 +140,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 500 var(--t-md)/1.55 var(--f); font-feature-settings: "cv11" 1; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; text-wrap:wrap; }
 figure { margin: 0; }
 a { color: inherit; }
 .tn, .mega, .amt, .q, .sbar, .terms, .n, .mono, td { font-variant-numeric: tabular-nums; }
@@ -1410,7 +1410,7 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
               <p class="pricing-fineprint">Your selected plan starts billing automatically on day 30 unless you cancel before billing starts. Your first charge covers one month or one year, depending on the plan you choose. To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
               <p class="pricing-fineprint">You keep using it through the month you've paid for. We don't refund part of a month. If you pay for a year, you keep Rotely through that year. We don't refund part of a year. Texting STOP only stops the texts. Your data is yours: download it any time, and for 30 days after you leave, ask and we'll send you a copy.</p>
           </div>
-          <button class="btn btn-go" type="submit" id="setup-go" aria-describedby="signup-plans signup-offer">Continue to secure checkout <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-go" type="submit" id="setup-go" aria-describedby="signup-plans signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
           <label class="consent" for="f-sms">
             <input id="f-sms" name="sms_consent" type="checkbox" value="yes">
