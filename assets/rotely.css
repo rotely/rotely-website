@@ -845,5 +845,3 @@ body{text-rendering:optimizeLegibility}
   }
 }
 
-/* Button label stays centered; the arrow hangs to its right (Nov 30). */
-.v2 .btn > svg:last-child{margin-right:-26px}
