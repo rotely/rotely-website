@@ -844,3 +844,6 @@ body{text-rendering:optimizeLegibility}
     table-layout: auto;
   }
 }
+
+/* Button label stays centered; the arrow hangs to its right (Nov 30). */
+.v2 .btn > svg:last-child{margin-right:-26px}
