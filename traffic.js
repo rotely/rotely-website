@@ -5,7 +5,12 @@ function put(k,v){try{localStorage[v?"setItem":"removeItem"](k,v)}catch{}}
 function q(k){try{return new URLSearchParams(l.search).get(k)||""}catch{return ""}}
 var i=q("internal");if(i)put(I,i=="1"&&i);if(i=="1"||get(I)=="1")return;
 function send(x){var b=JSON.stringify(x);try{if(!navigator.sendBeacon(T,b))throw 0}catch{try{var r=fetch(T,{method:"POST",body:b,keepalive:true,mode:"no-cors"});if(r&&typeof r.catch=="function")r.catch(function(){})}catch{}}}
-send({p:l.pathname,r:d.referrer,u:l.href});
+var V=1,S=l.pathname.replace(/\.html$|\/$/,"")=="/start",x={p:l.pathname,r:d.referrer,u:l.href};if(S)x.v=V;send(x);
+if(S){var A="",F={};try{A=crypto.randomUUID().replace(/-/g,"").slice(0,16)}catch{A=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16)}
+function tg(k){var x=q(k).toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,40);return /\d{9,}/.test(x)?"":x}
+function step(w){if(F[w]||A.length<8)return;F[w]=1;send({e:"stage",w:w,a:A,v:V,us:tg("utm_source"),uc:tg("utm_campaign"),ux:tg("utm_content")})}
+d.addEventListener("focusin",function(e){var t=e.target;if(e.isTrusted&&t&&t.form&&t.form.id=="setup-form"&&t.type!="hidden")step("form")});
+d.addEventListener("submit",function(e){if(e.target&&e.target.id=="setup-form")step("submit")},true)}
 function event(e,w){send({e:e,w:w,s:get(K).toLowerCase().replace(/[^a-z0-9._:-]/g,"").slice(0,80)})}
 function clk(){try{return JSON.parse(get(C))||{}}catch{}return{}}
 function each(s,f){s.split(" ").forEach(f)}
