@@ -64,6 +64,73 @@
   }
   if (current.href !== url.href) history.replaceState(history.state, '', current.href);
   window.rotelyMayMeasurePage = share;
+  // Cold R2: recover only pinned public campaign landings with known Meta decorations.
+  // No third-party scripts, raw URL/referrer, stored attribution or credentials on this path.
+  if (!share && !internal && url.origin === 'https://rotely.co' && url.pathname === '/start') {
+    (function () {
+      if (url.username || url.password || publicSections.indexOf(url.hash) === -1) return;
+      try {
+        if (localStorage.getItem('rotely_internal') || savedSource || Object.keys(savedClick).length) return;
+        if (localStorage.getItem('rotely_clk') && localStorage.getItem('rotely_clk') !== '{}') return;
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          if (ref.username || ref.password || ref.search || ref.hash || ref.pathname !== '/' ||
+              ['https://facebook.com', 'https://www.facebook.com', 'https://m.facebook.com',
+               'https://l.facebook.com', 'https://lm.facebook.com', 'https://instagram.com',
+               'https://www.instagram.com', 'https://l.instagram.com'].indexOf(ref.origin) === -1) return;
+        }
+      } catch (error) { return; }
+      var approved = {utm_source: 'meta', utm_medium: 'paid', utm_campaign: 'cold_test'};
+      var content = url.searchParams.get('utm_content');
+      if (['count_static', 'order_static', 'count_comic'].indexOf(content) === -1) return;
+      approved.utm_content = content;
+      var keys = Object.keys(approved), extra = false, rejected = false;
+      keys.forEach(function (key) {
+        var values = url.searchParams.getAll(key);
+        if (!safeGuideTag(key, values) || values[0] !== approved[key]) rejected = true;
+      });
+      url.searchParams.forEach(function (value, key) {
+        if (keys.indexOf(key) !== -1) return;
+        if (url.searchParams.getAll(key).length !== 1 || privateGuideValue.test(value) ||
+            privateValue.test(value) || numberLike(value) || /\d{10,}/.test(value)) {
+          rejected = true; return;
+        }
+        if (key === 'mibextid' && /^[a-z0-9_-]{1,32}$/i.test(value)) extra = true;
+        else if (key === 'fbclid' && /^[a-z0-9._-]{1,512}$/i.test(value)) {
+          if (value.length > 200) extra = true;
+        } else rejected = true;
+      });
+      if (rejected || !extra) return;
+      var clean = new URL('https://rotely.co/start');
+      keys.forEach(function (key) { clean.searchParams.set(key, approved[key]); });
+      var attempt;
+      try { attempt = crypto.randomUUID().replace(/-/g, '').slice(0, 16); }
+      catch (error) { return; }
+      function firstParty(payload) {
+        try {
+          fetch('https://app.rotely.co/t', {method: 'POST', mode: 'cors',
+            credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+            keepalive: true, body: JSON.stringify(payload)}).catch(function () {});
+        } catch (error) { /* No credentialed fallback or retry. */ }
+      }
+      firstParty({p: '/start', r: '', u: clean.href, v: 1});
+      var seen = {};
+      function stage(which) {
+        if (seen[which]) return;
+        seen[which] = true;
+        firstParty({e: 'stage', w: which, a: attempt, v: 1, us: approved.utm_source,
+          uc: approved.utm_campaign, ux: approved.utm_content});
+      }
+      document.addEventListener('focusin', function (event) {
+        var target = event.target;
+        if (event.isTrusted && target && target.form && target.form.id === 'setup-form' &&
+            target.type !== 'hidden') stage('form');
+      });
+      document.addEventListener('submit', function (event) {
+        if (event.isTrusted && event.target && event.target.id === 'setup-form') stage('submit');
+      }, true);
+    })();
+  }
 })();
 </script>
 
