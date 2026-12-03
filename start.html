@@ -11,8 +11,15 @@
   function numberLike(value) {
     return /^[0-9().+\s-]+$/.test(value) && /^\d{10,19}$/.test(value.replace(/[^0-9]/g, ''));
   }
+  // Meta adds its own campaign and ad set numbers (utm_id, utm_term) to paid ad links. Drop them
+  // from the address before anything reads it, and keep measuring: they are not the visitor's data.
+  var metaPaid = url.searchParams.getAll('utm_source').join() === 'meta' && url.searchParams.getAll('utm_medium').join() === 'paid';
   for (var key of new Set(url.searchParams.keys())) {
     var values = url.searchParams.getAll(key);
+    if (metaPaid && (key === 'utm_id' || key === 'utm_term') && values.length === 1 && /^\d{15,20}$/.test(values[0])) {
+      current.searchParams.delete(key);
+      continue;
+    }
     var privateNumber = /^utm_/.test(key) && values.some(numberLike);
     if (privateNumber || !tag.test(key) || values.length !== 1 || !/^[a-z0-9._:-]{1,200}$/i.test(values[0]) || values.some(function (value) { return privateValue.test(value); })) {
       if (privateNumber || privateKey.test(key) || values.some(function (value) { return privateValue.test(value); })) current.searchParams.delete(key);
