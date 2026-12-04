@@ -1414,6 +1414,20 @@ html .start-page .st-box .st-form-more .consent b{color:rgba(242,239,233,.78)!im
 html .start-page .st-box .st-form-more{margin-top:6px!important}
 /* rev36: exact centering on every phone width */
 @media (max-width:767px){html .start-page .st-fold h1#h1{font-size:min(1.625rem,6.4vw)!important;white-space:nowrap;text-align:center!important;margin-inline:auto!important;width:100%;letter-spacing:-.03em}}
+/* rev37: Jake's real-iPhone fixes */
+@media (max-width:767px){
+ :root:has(body.start-page){padding-top:0!important}
+ html .start-page .st-hero{padding-top:44px!important;padding-bottom:12px!important}
+ html .start-page .st-fold .st-save{white-space:normal!important;max-width:300px;margin-inline:auto!important;text-wrap:balance;font-size:.9375rem!important;line-height:1.4!important}
+ html .start-page .st-box > .st-price-line{white-space:normal!important}
+ html .start-page .st-box > .st-price-line b{display:block!important}
+ html .start-page .st-signup{margin:0!important}
+ html .start-page .st-hero > .wrap{gap:0!important}
+}
+html .start-page .st-box .st-form-more .consent input{-webkit-appearance:none!important;appearance:none!important;width:18px!important;height:18px!important;border:1.5px solid rgba(242,239,233,.55)!important;border-radius:5px!important;background:transparent!important;display:grid;place-content:center;cursor:pointer;margin:1px 0 0!important}
+html .start-page .st-box .st-form-more .consent input:checked{background:#22c38e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23121212' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat!important;border-color:#22c38e!important}
+html .start-page .st-box .st-form-more .consent input:focus-visible{outline:2px solid #22c38e;outline-offset:2px}
+html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
