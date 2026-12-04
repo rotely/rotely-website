@@ -1236,6 +1236,46 @@ html .start-page .st-form-more .consent{padding-bottom:0!important;border-bottom
 html .start-page .st-form-more .pricing-panel{border-top:0!important;padding-top:0!important}
 html .start-page .st-form-more *{border-top-width:0!important;border-bottom-width:0!important;box-shadow:none!important}
 html .start-page .st-form-more a{border-bottom-width:0!important}
+
+/* rev30: small print inside the box, as small as readable */
+html .start-page .st-box .st-form-more{margin:2px 0 0!important;padding:8px 0 0!important;border-top:1px solid rgba(242,239,233,.08)!important;gap:6px!important;font-size:.625rem!important;line-height:1.35!important;color:rgba(242,239,233,.45)!important;text-align:left}
+html .start-page .st-box .st-form-more .consent,html .start-page .st-box .st-form-more .consent span,html .start-page .st-box .st-form-more .consent b{font-size:.625rem!important;line-height:1.35!important}
+html .start-page .st-box .st-form-more .consent b{color:rgba(242,239,233,.75)!important}
+html .start-page .st-box .st-form-more .consent input{width:13px!important;height:13px!important;margin:0 6px 0 0!important}
+html .start-page .st-box .st-form-more .pricing-fineprint{font-size:.625rem!important;line-height:1.35!important;margin:0 0 3px!important}
+html .start-page .st-box .st-form-more .legal{font-size:.625rem!important;text-align:left!important}
+html .start-page .st-box .st-form-more .st-ref summary{font-size:.6875rem!important;font-weight:600;color:rgba(242,239,233,.75)!important}
+html .start-page .st-box .st-form-more a{color:rgba(242,239,233,.7)!important}
+
+/* rev30b: spacing pass */
+html .start-page .st-box > .st-form-go{margin:2px 0 0!important}
+html .start-page .st-box > .st-price-line{margin:2px 0 0!important}
+html .start-page .st-box > .st-terms-form{margin:0!important}
+@media (max-width:767px){
+ html .start-page .st-fold{gap:12px!important}
+ html .start-page .st-fold .st-for{margin-top:-4px!important}
+ html .start-page .st-form-card{margin-top:2px!important}
+ html .start-page .st-hero > .wrap{padding-bottom:0!important}
+ html .start-page .st-hero{padding-bottom:28px!important}
+ html .start-page .st-intro .st-feed{margin-top:20px!important}
+ html .start-page .st-sample{margin:12px auto 0!important;padding-block:6px!important}
+}
+html .start-page .st-box .st-form-more .st-ref{padding:0!important;margin:0!important}
+html .start-page .st-box .st-form-more .st-ref summary{padding:0!important;line-height:1.4}
+html .start-page .st-box .st-form-more .consent{display:grid!important;grid-template-columns:13px 1fr;column-gap:8px;align-items:start}
+html .start-page .st-box .st-form-more .consent input{margin:1px 0 0!important}
+html .start-page .st-box .st-form-more .pricing-panel{padding:0!important}
+
+/* rev30c: even rhythm in the small print */
+html .start-page .st-box .st-form-more{gap:10px!important}
+html .start-page .st-box .st-form-more .st-ref summary{min-height:0!important;display:inline-block}
+html .start-page .st-box .st-form-more .consent{padding:0!important;margin:0!important;background:transparent!important;border-radius:0!important;min-height:0!important}
+html .start-page .st-box .st-form-more .pricing-fineprint{margin:0 0 6px!important}
+html .start-page .st-box .st-form-more .pricing-fineprint:last-child{margin-bottom:0!important}
+html .start-page .st-box .st-form-more .pricing-fineprint{padding-top:0!important}
+html .start-page .st-box .st-terms-form{text-wrap:balance}
+@media (max-width:767px){html .start-page .st-hero{padding-bottom:16px!important}}
+@media (min-width:960px){html .start-page .st-intro .st-sample{padding-inline:0!important;justify-self:start}}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1275,7 +1315,6 @@ html .start-page .st-form-more a{border-bottom-width:0!important}
 <p class="st-price-line"><span class="st-deal">Holiday deal</span> $99/month or $999/year, plus tax.</p>
 <button class="btn btn-go st-form-go" type="submit" id="setup-go" aria-describedby="signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 <p class="st-terms st-terms-form"><strong>First 30 days free.</strong> Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
-</div>
 <div class="st-form-more"><details class="st-ref"><summary>Someone sent you?</summary>
             <div class="field"><label for="f-ref">Who told you about Rotely? <span class="opt">Optional. If someone sent you, Rotely pays them for it.</span></label><input id="f-ref" name="referred_by" type="text" maxlength="80" placeholder="Example: Mike at Joe's Bar" autocomplete="off"></div>
           </details>
@@ -1289,6 +1328,7 @@ html .start-page .st-form-more a{border-bottom-width:0!important}
               <p class="pricing-fineprint">To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
           </div>
 <p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>
+</div>
 </form>
 </div>
         </div>
