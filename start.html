@@ -665,7 +665,86 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
 .dc .pill.saved { animation: saved 4s ease-in-out infinite; }
 @keyframes saved { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,195,142,0); } 50% { box-shadow: 0 0 0 5px rgba(34,195,142,.22); } }
 </style>
-<link rel="stylesheet" href="/assets/rotely.css?v=9">
+<style id="crit-head">:root { --v-ink: #232220; --v-ink2: #2D2C2A; --v-ink3: #3A3937; --v-cream: #F2EFE9; --v-paper: #FAF8F4; --v-green: #22C38E; --v-green-2: #2BD0A2; --v-green-deep: #0A674D; --v-line: #DDD8CE; --v-text: #2D2C2A; --v-muted: #5B5954; --v-card: #FFFFFF; --v-card-line: rgba(45,44,42,.08); --v-sh-1: 0 1px 2px rgba(45,44,42,.04),0 2px 6px rgba(45,44,42,.04); --v-sh-2: 0 1px 2px rgba(45,44,42,.05),0 12px 32px -12px rgba(45,44,42,.18); --v-sh-3: 0 2px 4px rgba(45,44,42,.06),0 30px 60px -24px rgba(45,44,42,.32); --v-r: 20px; --v-r-sm: 14px; --v-max: 1180px; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) { --v-line: rgba(242,239,233,.12); --v-text: #F2EFE9; --v-muted: rgba(242,239,233,.7); --v-card: #353432; --v-card-line: rgba(242,239,233,.08); --v-paper: #2F2E2C; --v-sh-1: 0 1px 2px rgba(0,0,0,.25); --v-sh-2: 0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6); --v-sh-3: 0 2px 4px rgba(0,0,0,.3),0 30px 60px -24px rgba(0,0,0,.7); }}
+:root[data-theme="dark"] { --v-line: rgba(242,239,233,.12); --v-text: #F2EFE9; --v-muted: rgba(242,239,233,.7); --v-card: #353432; --v-card-line: rgba(242,239,233,.08); --v-paper: #2F2E2C; }
+html { scroll-padding-top: 84px; }
+body { text-rendering: optimizelegibility; }
+.v2 .site-head { position: sticky; top: 0px; z-index: 30; background: color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--v-line); }
+.v2 .site-head .wrap { max-width: var(--v-max); min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.v2 .nav { display: flex; align-items: center; gap: 2px; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .nav a.l:hover { background: rgba(242, 239, 233, 0.06); }}
+.v2 .nav a.si { display: inline-flex; min-height: 44px; align-items: center; padding: 0px 12px; color: var(--v-text); text-decoration: none; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; border-radius: 10px; }
+.v2 .nav .btn { min-height: 42px; padding: 0px 18px; font-size: 0.9375rem; margin-left: 6px; white-space: nowrap; }
+@media (max-width: 420px){.v2 .nav a.si { padding: 0px 8px; }}
+@media (max-width: 420px){.v2 .nav .btn { padding: 0px 14px; margin-left: 2px; }}
+.v2 .btn { border-radius: 12px; letter-spacing: -0.005em; transition: background-color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.v2 .btn-go { background: var(--v-green); color: rgb(30, 29, 27); box-shadow: rgba(255, 255, 255, 0.25) 0px 1px 0px inset, rgba(34, 195, 142, 0.75) 0px 8px 20px -10px; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .guide a { color: var(--v-green); }}
+:root[data-theme="dark"] .v2 .guide a { color: var(--v-green); }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .tcard .ic { color: var(--v-green); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .tcard .go { color: var(--v-green); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .doc a { color: var(--v-green); }}
+@media print{.v2 .site-head, .v2 .site-foot, .v2 .phero::before, .v2 .phero::after, #rc-ask { display: none !important; }}
+.v2 .wrap { max-width: var(--v-max); margin-left: auto; margin-right: auto; padding-left: var(--gutter,16px); padding-right: var(--gutter,16px); }
+@media (min-width: 720px){.v2 { --gutter: 32px; }}
+.v2 .wm { display: block; width: 108px; height: auto; }
+.v2 .site-head .wm-rev { display: none; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .site-head .wm-dark { display: none; }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .site-head .wm-rev { display: block; }}
+:root[data-theme="dark"] .v2 .site-head .wm-dark { display: none; }
+:root[data-theme="dark"] .v2 .site-head .wm-rev { display: block; }
+.v2 .brand { display: inline-flex; align-items: center; min-height: 44px; }
+.v2 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0px 24px; border: 1.5px solid transparent; font: 700 1rem/1 var(--f,Inter,system-ui,sans-serif); text-decoration: none; cursor: pointer; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .phero { background: rgb(27, 26, 24); border-bottom: 1px solid rgba(242, 239, 233, 0.08); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .band, :root:not([data-theme="light"]) .v2 .scard, :root:not([data-theme="light"]) .v2 .card.out { background: rgb(27, 26, 24); border: 1px solid rgba(242, 239, 233, 0.08); }}
+:root[data-theme="dark"] .v2 .phero { background: rgb(27, 26, 24); }
+.v2 .site-head { background: color-mix(in srgb,var(--v-ink) 90%,transparent); border-bottom-color: rgba(242, 239, 233, 0.08); }
+.v2 .site-head .wm-dark { display: none !important; }
+.v2 .site-head .wm-rev { display: block !important; }
+.v2 .nav a.si { color: rgba(242, 239, 233, 0.72); font-weight: 600; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 #form-card input, :root:not([data-theme="light"]) .v2 #form-card select, :root:not([data-theme="light"]) .v2 #form-card textarea { background: rgb(42, 41, 39); border-color: rgba(242, 239, 233, 0.18); color: rgb(242, 239, 233); }}
+:root[data-theme="dark"] .v2 #form-card input, :root[data-theme="dark"] .v2 #form-card select, :root[data-theme="dark"] .v2 #form-card textarea { background: rgb(42, 41, 39); border-color: rgba(242, 239, 233, 0.18); color: rgb(242, 239, 233); }
+.v2 { padding-bottom: 84px; }
+.v2 .brand { flex-shrink: 0; }
+@media (max-width: 480px){.v2 .nav a.si-demo { display: none; }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .calc input, :root:not([data-theme="light"]) .v2 .calc select { background: rgb(42, 41, 39); border-color: rgba(242, 239, 233, 0.18); color: rgb(242, 239, 233); }}
+:root[data-theme="dark"] .v2 .calc input, :root[data-theme="dark"] .v2 .calc select { background: rgb(42, 41, 39); border-color: rgba(242, 239, 233, 0.18); color: rgb(242, 239, 233); }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .cream { background: rgb(42, 41, 39); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .soft { background: rgb(53, 52, 49); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .ink { background: rgb(31, 30, 28); }}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2 .strip { background: rgb(18, 18, 17); }}
+:root[data-theme="dark"] .v2 .cream { background: rgb(42, 41, 39); }
+:root[data-theme="dark"] .v2 .soft { background: rgb(53, 52, 49); }
+:root[data-theme="dark"] .v2 .ink { background: rgb(31, 30, 28); }
+:root[data-theme="dark"] .v2 .strip { background: rgb(18, 18, 17); }
+.v2 .mnav { position: relative; order: 10; margin-left: 4px; }
+.v2 .mnav summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; color: rgb(242, 239, 233); cursor: pointer; border: 1px solid rgba(242, 239, 233, 0.16); }
+.v2 .mnav summary svg { width: 22px; height: 22px; }
+.v2 .mnav-p { position: absolute; right: 0px; top: calc(100% + 10px); min-width: 220px; display: grid; padding: 8px; background: rgb(42, 41, 39); border: 1px solid rgba(242, 239, 233, 0.12); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.6) 0px 24px 48px -16px; z-index: 40; }
+.v2 .mnav-p a { display: flex; align-items: center; min-height: 44px; padding: 0px 14px; border-radius: 10px; color: rgb(242, 239, 233); text-decoration: none; font-weight: 600; font-size: 1rem; }
+@media (min-width: 900px){.v2 .mnav { display: none; }}
+.v2 { padding-bottom: 0px; }
+@media (max-width: 339px){.v2 .site-head .wrap { gap: 8px; }}
+@media (max-width: 339px){.v2 .nav .btn { padding: 0px 10px; }}
+@media (max-width: 339px){.v2 .mnav { margin-left: 2px; }}
+@media screen{.v2 .nav .btn, .v2 .tabs .tab, .v2 .sheet input, .v2 .sheet .rm, .v2 .sheetwrap .addrow, .v2 .fcol a, .v2 .fbase a, .v2 .toc a, .v2 .phero .crumb a, .v2 .hero-disclosure > summary { min-width: 44px; min-height: 44px; }}
+@media screen{.v2 .site-head .brand { flex: 0 0 auto; }}
+@media screen{.v2 .site-head .nav { flex: 0 0 auto; min-width: 0px; }}
+@media screen{.v2 .mnav { flex: 0 0 44px; margin-left: 8px; }}
+@media screen{.v2 .mnav summary { touch-action: manipulation; }}
+@media screen{.v2 .mnav-close { display: none; }}
+@media screen{.v2 .mnav-p { box-sizing: border-box; width: min(320px, calc(100vw - 2 * var(--gutter, 24px))); min-width: 0px; max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: 16px; }}
+@media screen{.v2 .mnav-p a { min-width: 0px; line-height: 1.35; padding-block: 10px; }}
+@media screen{.v2 .mnav-p .mnav-cta { justify-content: center; color: var(--v-ink); background: var(--v-green); margin: 8px 0px 0px; min-height: 48px; white-space: normal; }}
+@media screen and (max-width: 1099px){.v2 .site-head .mnav { display: block; }}
+@media screen and (max-width: 719px){.v2 { --gutter: clamp(20px, 5.5vw, 24px); --section-space: 40px; }}
+@media screen and (max-width: 719px){.v2 .site-head .wrap, .v2.home-refresh .site-head .wrap, .v2.mobile-cut .site-head .wrap { min-height: 68px; gap: 20px; padding-inline: var(--gutter); }}
+@media screen and (max-width: 719px){.v2 .site-head .brand, .v2.mobile-cut .site-head .brand { width: 112px; flex-basis: 112px; }}
+@media screen and (max-width: 719px){.v2 .site-head .brand .wm, .v2.home-refresh .site-head .brand .wm { width: 112px; height: auto; }}
+@media screen and (max-width: 719px){.v2 .site-head .nav > a[class] { display: none; }}
+@media screen and (max-width: 719px){.v2 .site-head .mnav { margin-left: 0px; }}</style>
+<link rel="stylesheet" href="/assets/rotely.css?v=9" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/rotely.css?v=9"></noscript>
 </head><body class="v2 start-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
