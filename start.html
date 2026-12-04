@@ -1211,6 +1211,31 @@ html .start-page .st-close > *{grid-column:1 / -1!important;grid-row:auto!import
 html .start-page .st-close .btn{width:100%;justify-content:center}
 html .start-page .st-hero{padding-bottom:32px!important}
 html .start-page .st-close .start-disclosure{text-align:center;font-size:.8125rem}
+
+/* rev29: compact fine print */
+html .start-page .st-form-more{gap:8px!important;margin-top:8px!important;padding-top:10px!important;font-size:.6875rem!important;line-height:1.4!important;color:rgba(242,239,233,.5)!important}
+html .start-page .st-form-more .st-ref summary{font-size:.75rem!important;font-weight:600}
+html .start-page .st-form-more .consent{font-size:.6875rem!important;line-height:1.4!important;gap:8px!important;color:rgba(242,239,233,.5)!important;border:0!important}
+html .start-page .st-form-more .consent span{color:rgba(242,239,233,.5)!important}
+html .start-page .st-form-more .consent input{width:15px!important;height:15px!important;margin:1px 8px 0 0!important}
+html .start-page .st-form-more .pricing-panel{border:0!important;margin:0!important}
+html .start-page .st-form-more .pricing-fineprint{font-size:.6875rem!important;line-height:1.4!important;margin:0 0 4px!important;color:rgba(242,239,233,.45)!important}
+html .start-page .st-form-more .legal{font-size:.6875rem!important;text-align:center!important;color:rgba(242,239,233,.45)!important}
+html .start-page .st-form-more hr,html .start-page .st-form-more > *{border-top:0!important;border-bottom:0!important}
+
+@media (max-width:767px) and (min-height:601px) and (max-height:700px){html .start-page .st-fold{padding-top:6px!important;gap:8px!important} html .start-page .st-box{padding-bottom:8px}}
+/* rev29b: main box = fields to billing sentences; small print below the box */
+html .start-page .st-form-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html .start-page .st-box{display:grid;gap:8px;padding:14px 14px 12px;border-radius:18px;background:rgba(242,239,233,.05);border:1px solid rgba(34,195,142,.35);box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+@media (max-height:660px){html .start-page .st-box{gap:6px;padding:10px 10px 8px}}
+@media (max-height:600px){html .start-page .st-box{gap:4px;padding:8px 8px 4px;border-radius:14px} html .start-page .st-form .field input{height:42px!important;padding-top:15px!important} html .start-page .st-form .field label{top:4px!important} html .start-page .st-form-card{margin-top:4px!important}}
+@media (min-width:768px){html .start-page .st-box{padding:20px 20px 16px}}
+html .start-page .st-form-more{padding:4px 6px 0!important;margin-top:6px!important;border-top:0!important}
+html .start-page .st-form-more .consent,html .start-page .st-form-more .consent span,html .start-page .st-form-more .consent b{font-size:.6875rem!important;line-height:1.4!important}
+html .start-page .st-form-more .consent{padding-bottom:0!important;border-bottom:0!important}
+html .start-page .st-form-more .pricing-panel{border-top:0!important;padding-top:0!important}
+html .start-page .st-form-more *{border-top-width:0!important;border-bottom-width:0!important;box-shadow:none!important}
+html .start-page .st-form-more a{border-bottom-width:0!important}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1235,7 +1260,8 @@ html .start-page .st-close .start-disclosure{text-align:center;font-size:.8125re
             <b>Please fix <span id="errcount">these</span> to continue:</b>
             <ul id="errlist"></ul>
           </div>
-          <div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
+          <div class="st-box">
+<div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Maria Lopez" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
           <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" placeholder="(325) 555-0142" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-clarity-mask="true"><span class="err" id="e-phone"></span></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
@@ -1249,6 +1275,7 @@ html .start-page .st-close .start-disclosure{text-align:center;font-size:.8125re
 <p class="st-price-line"><span class="st-deal">Holiday deal</span> $99/month or $999/year, plus tax.</p>
 <button class="btn btn-go st-form-go" type="submit" id="setup-go" aria-describedby="signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 <p class="st-terms st-terms-form"><strong>First 30 days free.</strong> Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
+</div>
 <div class="st-form-more"><details class="st-ref"><summary>Someone sent you?</summary>
             <div class="field"><label for="f-ref">Who told you about Rotely? <span class="opt">Optional. If someone sent you, Rotely pays them for it.</span></label><input id="f-ref" name="referred_by" type="text" maxlength="80" placeholder="Example: Mike at Joe's Bar" autocomplete="off"></div>
           </details>
