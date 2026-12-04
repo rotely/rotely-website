@@ -1,6 +1,6 @@
 # Rotely
 
-> Bar inventory and ordering for independent bars, by text and web. Staff check starting stock on the first count. After that, Rotely uses invoices and sales to work out expected stock; it checks every invoice price against the bar's other suppliers; and drafts orders the owner approves before anything is sent. Holiday deal: $99 a month (regular $149) or $999 a year per bar plus tax, for bars that sign up by Dec 31, 2026, paid monthly or yearly, free until the first full count, up to two weeks.
+> Bar inventory and ordering for independent bars, by text and web. Staff check starting stock on the first count. After that, Rotely uses invoices and sales to work out expected stock; it checks every invoice price against the bar's other suppliers; and drafts orders the owner approves before anything is sent. $99 a month or $999 a year per bar, plus tax, paid monthly or yearly. First 30 days free.
 
 ## Who it's for
 - Independent bars and bar-restaurants in the US that count liquor, beer and wine by hand or in a spreadsheet and buy from more than one supplier.
@@ -15,9 +15,9 @@
 - Monthly report: purchases, ending inventory and cost of goods in one Excel or PDF file.
 
 ## Pricing and terms
-- Holiday deal: $99 a month (regular $149) or $999 a year per bar plus tax, for bars that sign up by Dec 31, 2026. No setup fee, no processing fee.
+- Price: $99 a month or $999 a year per bar, plus tax. First 30 days free. No setup fee, no processing fee.
 - Pay monthly or yearly, no contract. Cancel any time by emailing support@rotely.co; the plan runs through the month or year already paid for, with no partial-month or partial-year refunds. A STOP or CANCEL text only stops the texts. Pause for up to 3 months, $0 while paused.
-- Setup: the bar sends a few invoices and its daily sales report by item, and Rotely builds the products, shelf order and pars from them. Free until the first full count, up to two weeks.
+- Setup: the bar sends a few invoices and its daily sales report by item, and Rotely builds the products, shelf order and pars from them.
 - The bar's data is its own. It can be downloaded any time, and for 30 days after the bar leaves Rotely sends a copy on request.
 
 ## Contact
