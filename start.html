@@ -1194,6 +1194,23 @@ html .start-page .st-sub{text-align:center}
  html .start-page .st-intro .st-form-card{grid-column:2;grid-row:1 / span 6;margin:0!important;align-self:start}
  html .start-page .st-signup{max-width:1080px!important;margin-top:48px!important}
 }
+
+/* rev28: trim below the form */
+html .start-page .st-form-more{font-size:.75rem;line-height:1.45;gap:12px}
+html .start-page .st-form-more .st-ref summary{text-align:left;font-size:.8125rem}
+html .start-page .st-form-more .consent{font-size:.75rem}
+html .start-page .st-form-more .pricing-fineprint{font-size:.75rem;line-height:1.45;margin:0 0 6px!important;color:rgba(242,239,233,.55)!important}
+html .start-page .st-form-more .legal{text-align:left;font-size:.75rem;color:rgba(242,239,233,.55)}
+html .start-page .st-signup{margin:0!important}
+html .start-page .st-signup #form-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html .start-page .st-sample{margin-bottom:8px}
+html .start-page .st-blocks .wrap{max-width:480px;margin-inline:auto}
+@media (min-width:960px){html .start-page .st-blocks .wrap{max-width:720px}}
+html .start-page .st-close{max-width:440px;margin-inline:auto;text-align:center;display:grid!important;grid-template-columns:1fr!important;gap:12px;grid-column:1 / -1!important;width:100%;align-items:start}
+html .start-page .st-close > *{grid-column:1 / -1!important;grid-row:auto!important;justify-self:stretch!important}
+html .start-page .st-close .btn{width:100%;justify-content:center}
+html .start-page .st-hero{padding-bottom:32px!important}
+html .start-page .st-close .start-disclosure{text-align:center;font-size:.8125rem}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1240,11 +1257,7 @@ html .start-page .st-sub{text-align:center}
             <span><b>Optional.</b> Text me at this mobile number from Rotely about my account, including counts, weekly summaries and order drafts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span>
           </label>
 <div class="pricing-panel" id="signup-offer">
-              <ul class="pricing-checks">
-                <li>We set it up for you.</li>
-                <li>Add your card at signup.</li>
-                <li>You won't be charged today.</li>
-              </ul>
+              
               <p class="pricing-fineprint">Your selected plan starts billing automatically on day 30 unless you cancel before billing starts. Your first charge covers one month or one year, depending on the plan you choose. Your first inventory count does not start billing.</p>
               <p class="pricing-fineprint">To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
           </div>
@@ -1262,34 +1275,19 @@ html .start-page .st-sub{text-align:center}
         
       </figure>
         <a class="st-sample" id="st-look" href="https://app.rotely.co/demo" data-qv="1">Or look around a sample bar first</a>
-        <p class="st-sub" id="st-sub">Do your first full count. After that, Rotely uses invoices and daily sales to estimate what’s on the shelf. Your team still counts and corrects what’s different.</p>
+        
       </div>
       <div class="st-signup" id="plans" tabindex="-1" aria-label="Plans">
       <div class="card" id="form-card">
-          <p class="start-disclosure start-disclosure-setup"><strong>First 30 days free</strong><br>Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
-        <section class="pricing-section" aria-label="Monthly and yearly plans">
-          <div class="pricing-panel" id="signup-plans">
-            <div class="pricing-plan-grid">
-      <article class="pricing-plan" aria-labelledby="monthly-plan">
-        <div class="pricing-plan-top"><h4 class="pricing-plan-name" id="monthly-plan">Monthly</h4></div>
-        <p class="pricing-offer-line"><span class="pricing-free">First 30 days free, then </span><span class="pricing-rate">$99</span> <span class="pricing-frequency">a month, plus tax.</span> <span class="pricing-tag">Holiday deal</span></p>
-        <p class="pricing-regular">Regular price: <s>$149 a month</s>, plus tax.</p>
-      </article>
-      <article class="pricing-plan" aria-labelledby="yearly-plan">
-        <div class="pricing-plan-top"><h4 class="pricing-plan-name" id="yearly-plan">Yearly</h4></div>
-        <p class="pricing-offer-line"><span class="pricing-free">First 30 days free, then </span><span class="pricing-rate">$999</span> <span class="pricing-frequency">billed once per year, plus tax.</span> <span class="pricing-tag">Holiday deal</span></p>
+          
         
-      </article>
-              </div>
-          </div>
-        </section>
         
         <div class="thanks" id="thanks" tabindex="-1" role="status">
           <div class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
           <h3>Thanks. Check your email for your setup&nbsp;link.</h3>
           <p>Keep a recent invoice handy.</p>
         </div>
-        <a class="st-look st-tools" href="/tools">Free bar inventory tools</a>
+        
       </div>
       </div>
     </div>
