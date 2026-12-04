@@ -1088,6 +1088,112 @@ html .start-page .st-feed .nf li span:not(.tag) { color: #B5B2AC; }
 html .start-page .st-feed { box-shadow: none; border-color: rgba(34,195,142,.22); }
 html .start-page .st-fold .st-terms { color: rgba(242,239,233,.62); }
 @media (max-height: 600px) { html .start-page .st-fold .st-mobile-signup { min-height: 50px; font-size: 1.125rem; } }
+
+/* rev25: one-screen signup */
+html .start-page .st-form-card{margin:12px 0 0;padding:14px 14px 12px;border-radius:18px;background:rgba(242,239,233,.05);border:1px solid rgba(34,195,142,.35);box-shadow:0 18px 40px -22px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;outline:none}
+html .start-page .st-form{display:grid;gap:8px;margin:0}
+html .start-page .st-form .field{position:relative;margin:0!important}
+html .start-page .st-form > .st-form-go{margin:2px 0 0!important}
+html .start-page .st-form .field label{position:absolute;left:15px;top:8px;font-size:.6875rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:rgba(242,239,233,.55);pointer-events:none;z-index:1}
+html .start-page .st-form .field input{width:100%;height:52px;padding:19px 14px 5px;border-radius:12px;border:1px solid rgba(242,239,233,.16);background:rgba(16,16,15,.55);color:#F2EFE9;font:600 1rem/1.2 inherit;-webkit-appearance:none;appearance:none}
+html .start-page .st-form .field input::placeholder{color:rgba(242,239,233,.22);font-weight:500}
+html .start-page .st-form .field input:focus{outline:none;border-color:#22C38E;box-shadow:0 0 0 3px rgba(34,195,142,.25)}
+html .start-page .st-form .field input[aria-invalid=true]{border-color:#ff8a7a}
+html .start-page .st-form .field .err{display:block;color:#ff9f92;font-size:.75rem;margin-top:3px}
+html .start-page .st-form .field .err:empty{display:none}
+html .start-page .st-form .errsum{background:rgba(255,138,122,.12);border:1px solid rgba(255,138,122,.4);color:#F2EFE9;border-radius:10px;padding:8px 12px;font-size:.8125rem}
+html .start-page .st-form .errsum a{color:#ffb4a9}
+html .start-page .st-form .st-form-go{width:100%;min-height:56px;margin-top:2px;justify-content:center;font-size:1.1875rem;font-weight:800;box-shadow:0 0 0 2px rgba(34,195,142,.3),0 14px 30px rgba(34,195,142,.45)}
+html .start-page .st-form .st-terms-form{margin:2px 0 0;font-size:.75rem;line-height:1.4;text-align:center;color:rgba(242,239,233,.62)}
+html .start-page .st-form .st-terms-form strong{color:#F2EFE9}
+html .start-page .st-form-more{display:grid;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(242,239,233,.1);font-size:.8125rem;color:rgba(242,239,233,.7)}
+html .start-page .st-form-more summary{color:#F2EFE9;cursor:pointer}
+html .start-page .st-form-more .field label{position:static;text-transform:none;letter-spacing:0;font-size:.8125rem;color:rgba(242,239,233,.8)}
+html .start-page .st-form-more .field input{padding:10px 14px;height:46px}
+html .start-page .st-form-more .pricing-panel,html .start-page .st-form-more .pricing-fineprint,html .start-page .st-form-more .pricing-checks{color:rgba(242,239,233,.7);background:transparent}
+html .start-page .st-form-more a{color:#F2EFE9}
+html .start-page .st-form-more .consent{background:transparent!important;border:0!important;padding:0!important;color:rgba(242,239,233,.7)!important;display:flex;gap:10px;align-items:flex-start;font-size:.75rem;line-height:1.4}
+html .start-page .st-fold .st-save{margin:8px 0 0;text-align:left;font-size:.875rem;color:rgba(242,239,233,.78)}
+html .start-page .st-feed{margin-top:18px}
+html .start-page .st-feed .nf li .nf-go{display:grid;gap:inherit;position:relative;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+html .start-page .st-feed .nf li .nf-see{position:absolute;right:0;top:0;line-height:1.5;font-size:.75rem;font-weight:700;color:#22C38E;white-space:nowrap}
+html .start-page .st-feed .nf li .nf-go:active{opacity:.75}
+@media (max-width:767px) and (max-height:600px){
+ html .start-page .st-fold .st-for{font-size:.8125rem}
+ html .start-page .st-fold .st-save{font-size:.75rem;line-height:1.3;margin-top:4px}
+ html .start-page .st-form .field input{height:45px!important;padding-top:16px!important}
+ html .start-page .st-form .field label{top:5px!important;font-size:.625rem!important}
+ html .start-page .st-form-card{padding:10px 10px 8px!important;margin-top:6px!important}
+ html .start-page .st-form .st-terms-form{font-size:.6875rem;line-height:1.35}
+ html .start-page .st-form-card{margin-top:8px}
+}
+@media (max-height:640px){
+ html .start-page .st-form{gap:6px}
+ html .start-page .st-form .field input{height:48px;padding-top:17px}
+ html .start-page .st-form .field label{top:6px}
+ html .start-page .st-form .st-form-go{min-height:50px;font-size:1.0625rem}
+ html .start-page .st-form-card{padding:12px 12px 10px;margin-top:10px}
+}
+
+/* rev26: centered single-column polish */
+html .start-page .st-form .st-price-line{margin:4px 0 2px;text-align:center;white-space:nowrap;font-size:clamp(.6875rem,3.4vw,.8125rem);font-weight:600;color:#F2EFE9}
+html .start-page .st-form .st-deal{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:999px;background:rgba(34,195,142,.16);color:#22C38E;font-size:.6875rem;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+@media (max-width:767px) and (max-height:660px){html .start-page .st-form{gap:6px!important} html .start-page .st-form .field input{height:46px!important;padding-top:17px!important} html .start-page .st-form .field label{top:6px!important} html .start-page .st-form .st-terms-form{font-size:.6875rem!important;line-height:1.35!important}}
+@media (max-width:767px){html .start-page .st-fold{padding-top:clamp(8px,2.6svh,22px)!important}}
+html .start-page .st-form-more{text-align:left}
+html .start-page .st-form-more > *{margin:0!important}
+html .start-page .st-form-more .consent input{flex:none;width:18px!important;height:18px!important;margin:2px 10px 0 0!important;position:static!important;opacity:1!important;-webkit-appearance:checkbox!important;appearance:auto!important;accent-color:#22C38E}
+html .start-page .st-form-more .consent span{padding:0!important;text-indent:0!important}
+html .start-page .st-form-more .consent::before,html .start-page .st-form-more .consent::after{content:none!important}
+html .start-page .st-form-more .pricing-checks,html .start-page .st-form-more .pricing-checks li{border:0!important}
+html .start-page .st-form-more .consent b{color:#F2EFE9!important}
+html .start-page .st-form-more .consent span{color:rgba(242,239,233,.7)!important}
+html .start-page .st-form-more .pricing-checks li{color:#F2EFE9!important}
+html .start-page .st-form-more .st-ref[open] summary{margin-bottom:8px}
+html .start-page .st-form-more .legal{text-align:center;margin:0}
+html .start-page .st-form-more .st-ref summary{list-style:none;text-align:center;font-weight:600}
+html .start-page .st-form-more .st-ref summary::-webkit-details-marker{display:none}
+html .start-page .st-form-more .pricing-panel{padding:0!important;border:0!important;box-shadow:none!important}
+html .start-page .st-form-more .pricing-checks{margin:0;padding-left:1.1em}
+html .start-page .st-hero > .wrap{display:flex!important;flex-direction:column;align-items:center;grid-template-areas:none!important;max-width:480px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+html .start-page .st-intro,html .start-page .st-signup{width:100%;max-width:440px}
+html .start-page .st-fold{text-align:center;align-items:stretch}
+html .start-page .st-fold h1#h1{margin-inline:auto;max-width:none;text-wrap:balance}
+html .start-page .st-fold .st-for{text-align:center;margin-inline:auto}
+html .start-page .st-fold .st-save{text-align:center!important;margin-inline:auto}
+html .start-page .st-form-card{text-align:left;width:100%}
+html .start-page .st-form .st-terms-form{text-align:center}
+html .start-page .st-feed,html .start-page .st-sample,html .start-page .st-sub{max-width:440px;margin-inline:auto}
+html .start-page .st-sample{display:block;text-align:center;margin-top:14px}
+html .start-page .st-sub{text-align:center}
+@media (min-width:768px){
+ html .start-page .st-hero{padding-block:8px 56px}
+ html .start-page .st-fold{min-height:0;display:flex;flex-direction:column;gap:12px;padding:0}
+ html .start-page .st-fold h1#h1{font-size:2.75rem;line-height:1.05}
+ html .start-page .st-fold .st-for{font-size:1.0625rem;color:rgba(242,239,233,.72)}
+ html .start-page .st-fold .st-save{font-size:1rem}
+ html .start-page .st-form-card{padding:20px 20px 16px;margin-top:8px}
+ html .start-page .st-form .field input{height:56px}
+ html .start-page .st-form .st-form-go{min-height:58px}
+ html .start-page .st-signup{margin-top:24px}
+}
+
+/* rev27: desktop two-column */
+@media (max-width:767px) and (max-height:600px){html .start-page .st-fold{padding-top:4px!important;gap:6px!important}}
+@media (max-width:380px){html .start-page .st-fold h1#h1{font-size:1.6rem!important;white-space:nowrap} html .start-page .st-fold .st-for{font-size:.8125rem!important;white-space:nowrap}}
+@media (min-width:960px){
+ html .start-page .st-hero > .wrap{max-width:1080px!important;align-items:stretch!important}
+ html .start-page .st-intro{max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:64px;align-items:start;grid-template-rows:repeat(5,auto) 1fr}
+ html .start-page .st-intro > .st-fold{display:contents}
+ html .start-page .st-intro h1#h1{grid-column:1;grid-row:1;text-align:left;margin:24px 0 0!important;font-size:3.25rem!important;max-width:14ch!important;margin-inline:0!important}
+ html .start-page .st-intro .st-for{grid-column:1;grid-row:2;text-align:left!important;margin:12px 0 0!important;font-size:1.125rem!important}
+ html .start-page .st-intro .st-save{grid-column:1;grid-row:3;text-align:left!important;margin:10px 0 0!important;font-size:1.0625rem!important}
+ html .start-page .st-intro .st-feed{grid-column:1;grid-row:4;margin:24px 0 0!important;max-width:520px!important;width:100%}
+ html .start-page .st-intro .st-sample{grid-column:1;grid-row:5;text-align:left!important;margin:14px 0 0!important}
+ html .start-page .st-intro .st-sub{grid-column:1;grid-row:6;text-align:left!important;margin:14px 0 0!important;max-width:520px!important}
+ html .start-page .st-intro .st-form-card{grid-column:2;grid-row:1 / span 6;margin:0!important;align-self:start}
+ html .start-page .st-signup{max-width:1080px!important;margin-top:48px!important}
+}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1096,25 +1202,69 @@ html .start-page .st-fold .st-terms { color: rgba(242,239,233,.62); }
         <div class="st-fold">
         <h1 id="h1"><span id="st-h">Automate your bar inventory<span class="dot">.</span></span></h1>
         <p class="st-category st-for">Liquor inventory software for independent bars</p>
-      <figure class="st-count st-loop st-feed" aria-label="What Rotely did this week for the sample bar">
+      
+        <p class="st-save">Your bar can save over <b class="g">$16,800 a year</b> in money and time.</p>
+        <div class="st-form-card" id="setup" tabindex="-1" aria-label="Start free for 30 days">
+<form id="setup-form" class="st-form" name="setup" method="POST" action="https://app.rotely.co/signup" novalidate tabindex="-1" aria-label="Bar signup" data-clarity-mask="true">
+<input type="hidden" name="src" value="">
+<input type="hidden" name="utm_medium" value="">
+<input type="hidden" name="utm_campaign" value="">
+<input type="hidden" name="utm_term" value="">
+<input type="hidden" name="utm_content" value="">
+<input type="hidden" name="click_id" value="">
+<input type="hidden" name="click_type" value="">
+          <p hidden><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+          <div class="errsum" id="errsum" tabindex="-1" role="alert" hidden>
+            <b>Please fix <span id="errcount">these</span> to continue:</b>
+            <ul id="errlist"></ul>
+          </div>
+          <div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Maria Lopez" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+          <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" placeholder="(325) 555-0142" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-clarity-mask="true"><span class="err" id="e-phone"></span></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+          
+          
+          
+          
+          
+          
+        <p class="err" id="send-err" role="alert" hidden>That didn't go through. Text us at <a href="sms:+13252214683" style="color:inherit">(325) 221-4683</a> or email <a href="mailto:support@rotely.co" style="color:inherit">support@rotely.co</a> and we'll get you set up.</p>
+<p class="st-price-line"><span class="st-deal">Holiday deal</span> $99/month or $999/year, plus tax.</p>
+<button class="btn btn-go st-form-go" type="submit" id="setup-go" aria-describedby="signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<p class="st-terms st-terms-form"><strong>First 30 days free.</strong> Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
+<div class="st-form-more"><details class="st-ref"><summary>Someone sent you?</summary>
+            <div class="field"><label for="f-ref">Who told you about Rotely? <span class="opt">Optional. If someone sent you, Rotely pays them for it.</span></label><input id="f-ref" name="referred_by" type="text" maxlength="80" placeholder="Example: Mike at Joe's Bar" autocomplete="off"></div>
+          </details>
+<label class="consent" for="f-sms">
+            <input id="f-sms" name="sms_consent" type="checkbox" value="yes">
+            <span><b>Optional.</b> Text me at this mobile number from Rotely about my account, including counts, weekly summaries and order drafts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span>
+          </label>
+<div class="pricing-panel" id="signup-offer">
+              <ul class="pricing-checks">
+                <li>We set it up for you.</li>
+                <li>Add your card at signup.</li>
+                <li>You won't be charged today.</li>
+              </ul>
+              <p class="pricing-fineprint">Your selected plan starts billing automatically on day 30 unless you cancel before billing starts. Your first charge covers one month or one year, depending on the plan you choose. Your first inventory count does not start billing.</p>
+              <p class="pricing-fineprint">To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
+          </div>
+<p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>
+</form>
+</div>
+        </div>
+        <figure class="st-count st-loop st-feed" aria-label="What Rotely did this week for the sample bar">
         <div class="stc-head"><span class="stc-k"><i class="live" aria-hidden="true"></i><em>Done for you</em> &middot; Main Street Tap</span><span class="stc-p">Sample bar</span></div>
         <ul class="nf">
-          <li class="n1"><span class="tag">&#10003; Inventory</span><b>Crown Royal is 1.3 bottles short</b><span>Should be 4.2, counted 2.9 &middot; $36</span></li>
-          <li class="n2"><span class="tag">&#10003; Invoices</span><b>Northside Beverage invoice mismatch</b><span>Angry Orchard: ordered 48, invoice says 24</span></li>
-          <li class="n3"><span class="tag">&#10003; Ordering</span><b>Corner Liquor order is drafted</b><span>Crown Royal is already on it. Ready to send.</span></li>
+          <li class="n1"><a class="nf-go" href="https://app.rotely.co/demo" data-qv="1"><span class="tag">&#10003; Inventory</span><b>Crown Royal is 1.3 bottles short</b><span>Should be 4.2, counted 2.9 &middot; $36</span><span class="nf-see" aria-hidden="true">See it &rsaquo;</span></a></li>
+          <li class="n2"><a class="nf-go" href="https://app.rotely.co/demo" data-qv="1"><span class="tag">&#10003; Invoices</span><b>Northside Beverage invoice mismatch</b><span>Angry Orchard: ordered 48, invoice says 24</span><span class="nf-see" aria-hidden="true">See it &rsaquo;</span></a></li>
+          <li class="n3"><a class="nf-go" href="https://app.rotely.co/demo" data-qv="1"><span class="tag">&#10003; Ordering</span><b>Corner Liquor order is drafted</b><span>Crown Royal is already on it. Ready to send.</span><span class="nf-see" aria-hidden="true">See it &rsaquo;</span></a></li>
         </ul>
         
       </figure>
-        <p class="st-save">Your bar can save over <b class="g">$16,800 a year</b> in money and time.</p>
-        <div class="st-intro-actions">
-          <a class="btn btn-go st-mobile-signup" href="#setup">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="st-terms"><strong>First 30 days free.</strong> Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
-        </div>
-        </div>
         <a class="st-sample" id="st-look" href="https://app.rotely.co/demo" data-qv="1">Or look around a sample bar first</a>
         <p class="st-sub" id="st-sub">Do your first full count. After that, Rotely uses invoices and daily sales to estimate what’s on the shelf. Your team still counts and corrects what’s different.</p>
       </div>
-      <div class="st-signup" id="setup" tabindex="-1" aria-label="Plans and signup">
+      <div class="st-signup" id="plans" tabindex="-1" aria-label="Plans">
       <div class="card" id="form-card">
           <p class="start-disclosure start-disclosure-setup"><strong>First 30 days free</strong><br>Add your card at signup. You won't be charged today. Your selected plan starts billing automatically on day 30 unless you cancel before billing starts.</p>
         <section class="pricing-section" aria-label="Monthly and yearly plans">
@@ -1133,43 +1283,7 @@ html .start-page .st-fold .st-terms { color: rgba(242,239,233,.62); }
               </div>
           </div>
         </section>
-        <form id="setup-form" name="setup" method="POST" action="https://app.rotely.co/signup" novalidate tabindex="-1" aria-label="Bar signup" data-clarity-mask="true">
-<input type="hidden" name="src" value="">
-<input type="hidden" name="utm_medium" value="">
-<input type="hidden" name="utm_campaign" value="">
-<input type="hidden" name="utm_term" value="">
-<input type="hidden" name="utm_content" value="">
-<input type="hidden" name="click_id" value="">
-<input type="hidden" name="click_type" value="">
-          <p hidden><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-          <div class="errsum" id="errsum" tabindex="-1" role="alert" hidden>
-            <b>Please fix <span id="errcount">these</span> to continue:</b>
-            <ul id="errlist"></ul>
-          </div>
-          <div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Maria Lopez" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="f-phone">Mobile number <span class="hint">We text you a code to sign in. No password.</span></label><input id="f-phone" name="phone" type="tel" placeholder="(325) 555-0142" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-clarity-mask="true"><span class="err" id="e-phone"></span></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-          <p class="err" id="send-err" role="alert" hidden>That didn't go through. Text us at <a href="sms:+13252214683" style="color:inherit">(325) 221-4683</a> or email <a href="mailto:support@rotely.co" style="color:inherit">support@rotely.co</a> and we'll get you set up.</p>
-          <details class="st-ref"><summary>Someone sent you?</summary>
-            <div class="field"><label for="f-ref">Who told you about Rotely? <span class="opt">Optional. If someone sent you, Rotely pays them for it.</span></label><input id="f-ref" name="referred_by" type="text" maxlength="80" placeholder="Example: Mike at Joe's Bar" autocomplete="off"></div>
-          </details>
-          <div class="pricing-panel" id="signup-offer">
-              <ul class="pricing-checks">
-                <li>We set it up for you.</li>
-                <li>Add your card at signup.</li>
-                <li>You won't be charged today.</li>
-              </ul>
-              <p class="pricing-fineprint">Your selected plan starts billing automatically on day 30 unless you cancel before billing starts. Your first charge covers one month or one year, depending on the plan you choose. Your first inventory count does not start billing.</p>
-              <p class="pricing-fineprint">To cancel, email <a href="mailto:support@rotely.co">support@rotely.co</a> before billing starts. If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
-          </div>
-          <button class="btn btn-go" type="submit" id="setup-go" aria-describedby="signup-plans signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
-          <label class="consent" for="f-sms">
-            <input id="f-sms" name="sms_consent" type="checkbox" value="yes">
-            <span><b>Optional.</b> Text me at this mobile number from Rotely about my account, including counts, weekly summaries and order drafts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span>
-          </label>
-        </form>
+        
         <div class="thanks" id="thanks" tabindex="-1" role="status">
           <div class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
           <h3>Thanks. Check your email for your setup&nbsp;link.</h3>
