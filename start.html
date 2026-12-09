@@ -1435,6 +1435,8 @@ html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:tran
 html .start-page p.st-terms.st-terms-form{font-size:.875rem!important;line-height:1.45!important;color:rgba(242,239,233,.92)!important}
 html .start-page .st-form .pricing-panel p.pricing-fineprint{font-size:.8125rem!important;color:rgba(242,239,233,.72)!important}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .start-page p.st-terms.st-terms-form{color:rgba(242,239,233,.92)!important}}
+/* v4: phones: no full-screen centering; content starts under the logo, next section follows (Jake's phone, Dec 8) */
+@media (max-width:767px){html .start-page .st-fold{min-height:0!important;justify-content:flex-start!important;padding-block:6px 4px!important}html .start-page .st-hero{padding-bottom:20px!important}}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
