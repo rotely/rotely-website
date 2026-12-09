@@ -1400,7 +1400,6 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
           </div>
           <div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Maria Lopez" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" placeholder="(325) 555-0142" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-clarity-mask="true"><span class="err" id="e-phone"></span></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
           <p class="err" id="send-err" role="alert" hidden>That didn't go through. Text us at <a href="sms:+13252214683" style="color:inherit">(325) 221-4683</a> or email <a href="mailto:support@rotely.co" style="color:inherit">support@rotely.co</a> and we'll get you set up.</p>
           <div class="pricing-panel" id="signup-offer">
@@ -1477,11 +1476,6 @@ tbody tr + tr .rc { border-top-color: rgba(242,239,233,.14); }
   var rules = {
     bar: function (v) { return v.trim() ? '' : 'Add your bar\'s name.'; },
     name: function (v) { return v.trim() ? '' : 'Add your name.'; },
-    phone: function (v) {
-      var spoken = v.trim(), digits = spoken.replace(/\D/g, '');
-      var local = /^[1]?[0-9]{10}$/.test(digits) && (spoken[0] !== '+' || digits.length === 11);
-      return /^[+()0-9\s.\-]+$/.test(spoken) && local ? '' : "That doesn't look like a cell number. Put in all 10 digits. Example: (325) 555-0123.";
-    },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Add an email like name@yourbar.com.'; }
   };
   function check(k) {

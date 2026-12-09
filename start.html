@@ -1329,6 +1329,8 @@ html .start-page .st-form .pricing-panel{margin:10px 4px 0!important;padding:0!i
 html .start-page .st-form .pricing-panel .pricing-fineprint{font-size:.6875rem!important;line-height:1.4!important;color:rgba(242,239,233,.5)!important;margin:0!important;padding:0!important;text-align:center}
 @media (max-width:767px){
  html .start-page .st-fold .st-for{display:none!important}
+ html[data-variant] .start-page .st-fold h1#h1{white-space:normal!important;text-wrap:balance}
+ html[data-sub] .start-page .st-fold .st-for{display:block!important;margin:0!important;font-size:.875rem!important;line-height:1.35!important;white-space:normal!important;text-wrap:balance}
  html .start-page .st-fold{padding-top:10px!important;gap:8px!important}
  html .start-page .st-fold h1#h1{font-size:1.75rem!important;white-space:nowrap;margin:0!important;line-height:1.1!important}
  html .start-page .st-fold .st-save{font-size:.875rem!important;margin:0!important;line-height:1.35!important}
@@ -1428,6 +1430,11 @@ html .start-page .st-box .st-form-more .consent input{-webkit-appearance:none!im
 html .start-page .st-box .st-form-more .consent input:checked{background:#22c38e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23121212' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat!important;border-color:#22c38e!important}
 html .start-page .st-box .st-form-more .consent input:focus-visible{outline:2px solid #22c38e;outline-offset:2px}
 html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+
+/* v3: billing terms readable (14px, near-body colour) per Dec 4 research */
+html .start-page p.st-terms.st-terms-form{font-size:.875rem!important;line-height:1.45!important;color:rgba(242,239,233,.92)!important}
+html .start-page .st-form .pricing-panel p.pricing-fineprint{font-size:.8125rem!important;color:rgba(242,239,233,.72)!important}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .start-page p.st-terms.st-terms-form{color:rgba(242,239,233,.92)!important}}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1455,7 +1462,6 @@ html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:tran
           <div class="st-box">
 <div class="field"><label for="f-bar">Bar name</label><input id="f-bar" name="bar" type="text" placeholder="Main Street Tap" autocomplete="organization" autocapitalize="words" required aria-describedby="e-bar"><span class="err" id="e-bar"></span></div>
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Maria Lopez" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" placeholder="(325) 555-0142" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-clarity-mask="true"><span class="err" id="e-phone"></span></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
           
           
@@ -1467,7 +1473,8 @@ html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:tran
 <p class="st-price-line"><b>First 30 days free,</b> then $99/month or $999/year, plus tax.</p>
 <button class="btn btn-go st-form-go" type="submit" id="setup-go" aria-describedby="signup-offer">Start free for 30 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 <p class="st-terms st-terms-form">Add your card at signup. You won't be charged today. Billing starts on day 30 and renews every month or year until you cancel. To cancel, email support@rotely.co.</p>
-<div class="st-form-more"><div class="st-row"><p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div></div>
+<div class="st-form-more">
+<div class="st-row"><p class="legal">See our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div></div>
 </div>
 <div class="pricing-panel" id="signup-offer">
               <p class="pricing-fineprint">If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
@@ -1543,11 +1550,6 @@ html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:tran
   var rules = {
     bar: function (v) { return v.trim() ? '' : 'Add your bar\'s name.'; },
     name: function (v) { return v.trim() ? '' : 'Add your name.'; },
-    phone: function (v) {
-      var spoken = v.trim(), digits = spoken.replace(/\D/g, '');
-      var local = /^[1]?[0-9]{10}$/.test(digits) && (spoken[0] !== '+' || digits.length === 11);
-      return /^[+()0-9\s.\-]+$/.test(spoken) && local ? '' : "That doesn't look like a cell number. Put in all 10 digits. Example: (325) 555-0123.";
-    },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Add an email like name@yourbar.com.'; }
   };
   function check(k) {
@@ -1591,8 +1593,15 @@ html .start-page .st-box .st-form-more .consent{-webkit-tap-highlight-color:tran
 (function () {
   var p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
   var c = (p.get('utm_content') || '').toLowerCase();
-  if (c.indexOf('invoice') === 0) {
-    document.getElementById('st-h').textContent = 'Send invoices. Check your starting stock.';
+  var v = null;
+  if (c.indexOf('count_comic') === 0) v = ['Stop counting the bar from zero.', 'Rotely works out what you should have. You check the bottles and fix what\u2019s different.'];
+  else if (c.indexOf('bartender') === 0) v = ['Automate what you hate.', 'Inventory, invoices and ordering, without the busywork.'];
+  else if (c.indexOf('carousel') === 0) v = ['Step 2 of 6 starts here.', 'Enter your bar name and contact info. Then pick monthly or yearly and add your card. $0 today.'];
+  else if (c.indexOf('invoice') === 0) v = ['Send invoices. Check your starting stock.', null];
+  if (v) {
+    document.getElementById('st-h').textContent = v[0];
+    if (v[1]) { var s = document.querySelector('.st-for'); if (s) { s.textContent = v[1]; document.documentElement.setAttribute('data-sub', '1'); } }
+    document.documentElement.setAttribute('data-variant', c.split('_')[0]);
   }
 
 })();
