@@ -1437,6 +1437,22 @@ html .start-page .st-form .pricing-panel p.pricing-fineprint{font-size:.8125rem!
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .start-page p.st-terms.st-terms-form{color:rgba(242,239,233,.92)!important}}
 /* v4: phones: no full-screen centering; content starts under the logo, next section follows (Jake's phone, Dec 8) */
 @media (max-width:767px){html .start-page .st-fold{min-height:0!important;justify-content:flex-start!important;padding-block:6px 4px!important}html .start-page .st-hero{padding-bottom:20px!important}}
+
+/* Dec 10: share to owner or manager (live) + E4 proof-first test block (off until E4_ON) */
+html .start-page .st-share-wrap{max-width:440px;margin:12px auto 0}
+html .start-page .st-share{display:block;width:100%;min-height:48px;border-radius:999px;border:1.5px solid #22C38E;background:transparent;color:#22C38E;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+html .start-page .st-share[hidden]{display:none}
+html .start-page .st-share:focus-visible{outline:2px solid #22C38E;outline-offset:3px}
+html .start-page .st-share-msg{margin:8px 0 0;text-align:center;font-size:.875rem;color:rgba(242,239,233,.9)}
+html .start-page .st-share-link{display:block;width:100%;box-sizing:border-box;margin:6px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(242,239,233,.35);background:transparent;color:inherit;font:inherit;font-size:.8125rem;user-select:all;-webkit-user-select:all}
+html .start-page .e4-proof{max-width:440px;margin:0 auto 14px;display:grid;gap:10px}
+html .start-page .e4-who{display:flex;gap:12px;align-items:center;text-align:left}
+html .start-page .e4-who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+html .start-page .e4-who b{display:block;font-size:.9375rem}
+html .start-page .e4-who span{font-size:.875rem;color:rgba(242,239,233,.85)}
+html .start-page .e4-who a{color:inherit}
+html .start-page .e4-list{margin:0;padding:0 0 0 18px;text-align:left;font-size:.875rem;line-height:1.45;color:rgba(242,239,233,.9)}
+html .start-page .e4-see{display:block;text-align:center;font-weight:600;color:#22C38E;padding:6px 0}
 </style>
 <main id="main">
   <section class="hero ink st-hero" id="top" aria-labelledby="h1">
@@ -1482,6 +1498,7 @@ html .start-page .st-form .pricing-panel p.pricing-fineprint{font-size:.8125rem!
               <p class="pricing-fineprint">If we receive your cancellation email before billing starts and your first charge still goes through, we’ll refund that charge in full.</p>
           </div>
 </form>
+<div class="st-share-wrap"><button type="button" class="st-share" id="st-share" hidden>Send to my owner or manager</button><p class="st-share-msg" id="st-share-msg" role="status" hidden></p></div>
 </div>
         </div>
         <figure class="st-count st-loop st-feed" aria-label="What Rotely did this week for the sample bar">
@@ -1676,6 +1693,66 @@ html .start-page .st-form .pricing-panel p.pricing-fineprint{font-size:.8125rem!
     if (src === '/traffic.js') script.addEventListener('load', function () { document.dispatchEvent(new Event('rotely-acquisition-ready')); });
     document.head.appendChild(script);
   });
+})();
+</script>
+<script id="start-share-e4">
+(function () {
+  // Share: the visitor's own share sheet; desktop copies the link and says so.
+  var btn = document.getElementById('st-share'), msg = document.getElementById('st-share-msg');
+  var link = 'https://rotely.co/start?utm_source=share&utm_medium=referral&utm_campaign=owner_share&utm_content=start_share';
+  function tag(n) { try { if (window.clarity) window.clarity('event', n); } catch (e) {} }
+  // When sharing or copying is not possible, show the same tagged link, selectable.
+  function showLink() {
+    msg.textContent = 'Copy this link and send it:';
+    var f = document.createElement('input');
+    f.className = 'st-share-link'; f.type = 'text'; f.readOnly = true; f.value = link;
+    f.setAttribute('aria-label', 'Link to send to your owner or manager');
+    f.addEventListener('focus', function () { try { f.select(); } catch (e) {} });
+    msg.appendChild(f); msg.hidden = false;
+  }
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () {
+        tag('owner_share_copied');
+        msg.textContent = 'Link copied. Paste it in a text to your owner or manager.'; msg.hidden = false;
+      }, showLink);
+    } else { showLink(); }
+  }
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      tag('owner_share_tap');
+      if (navigator.share) {
+        // Resolves when the share sheet finishes; it cannot confirm anyone received the link.
+        navigator.share({ title: 'Rotely', text: 'Liquor inventory software for independent bars.', url: link })
+          .then(function () { tag('owner_share_resolved'); }, function (e) {
+            // AbortError: the visitor closed the sheet, or there was nothing to share to. Offer the link, no copy, no event.
+            if (e && e.name === 'AbortError') { showLink(); return; }
+            copyLink();
+          });
+      } else { copyLink(); }
+    });
+  }
+  // E4 proof-first test. OFF until P1 is live and the words are keyed.
+  var E4_ON = false;
+  if (!E4_ON) return;
+  var arm = null;
+  var store = true;
+  try { arm = localStorage.getItem('rotely_e4'); } catch (e) { store = false; }
+  if (!store) return; // no storage: leave this browser out of the test
+  if (arm !== 'a' && arm !== 'b') { arm = Math.random() < 0.5 ? 'a' : 'b'; try { localStorage.setItem('rotely_e4', arm); } catch (e) { return; } }
+  try { if (window.clarity) window.clarity('set', 'e4', arm); } catch (e) {}
+  if (arm !== 'b') return;
+  var fold = document.querySelector('.st-form-card'); if (!fold) return;
+  var box = document.createElement('div'); box.className = 'e4-proof';
+  box.innerHTML = '<div class="e4-who"><img src="/assets/jake.jpg" alt="Jake Fritzsche" width="52" height="52">'
+    + '<div><b>Jake Fritzsche, founder</b><span>Questions? Text <a href="sms:+13252214683">(325) 221-4683</a></span></div></div>'
+    + '<ul class="e4-list"><li>We set up your bottles, vendors and shelf order with you.</li>'
+    + '<li>Staff still check the bottles and correct the differences.</li>'
+    + '<li>No setup fee. Your first inventory count does not start billing.</li></ul>'
+    + '<a class="e4-see" href="https://app.rotely.co/demo" data-qv="1">See the sample bar first</a>';
+  fold.parentNode.insertBefore(box, fold);
+  var feed = document.querySelector('.st-feed'); if (feed) box.parentNode.insertBefore(feed, box.nextSibling);
 })();
 </script>
 <script id="site-menu-behavior">
